@@ -36,7 +36,6 @@ exports.syncMatches = async () => {
             score: apiMatch.score || [],
             seriesName: apiMatch.name || apiMatch.seriesName || 'Cricket Series'
           };
-          
           await Match.create(matchData);
           console.log(`Match synced: ${matchData.name}`);
         }
