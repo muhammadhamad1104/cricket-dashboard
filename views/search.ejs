@@ -1,0 +1,56 @@
+<%- include('partials/header', { title: title }) %>
+
+<h2>🔍 Search Player</h2>
+
+<form action="/search" method="POST" class="search-form">
+  <label for="name">🏏 Player Name</label>
+  <input
+    type="text"
+    id="name"
+    name="name"
+    value="<%= query %>"
+    placeholder="e.g. Virat Kohli, Rohit Sharma, etc."
+    required
+  />
+  <button type="submit" class="btn">🔍 Search Player</button>
+  <p style="text-align: center; color: #666; font-size: 0.9rem; margin-top: 0.5rem;">
+    Enter at least 2 characters. Only letters, spaces, apostrophes, dots, and dashes allowed.
+  </p>
+</form>
+
+<% if (errors && errors.length) { %>
+  <ul class="errors">
+    <% errors.forEach(function(err) { %>
+      <li><%= err %></li>
+    <% }) %>
+  </ul>
+<% } %>
+
+<% if (!errors.length && results && results.length) { %>
+  <h3 style="color: #fff; text-align: center; margin: 2rem 0; font-size: 1.8rem;">
+    ✅ Found <%= results.length %> Player<%= results.length > 1 ? 's' : '' %>
+  </h3>
+  <ul class="card-list">
+    <% results.forEach(function(player) { %>
+      <li class="card">
+        <div style="text-align: center; margin-bottom: 1rem;">
+          <div style="width: 80px; height: 80px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); border-radius: 50%; margin: 0 auto 1rem; display: flex; align-items: center; justify-content: center;">
+            <span style="font-size: 2.5rem; color: #fff;">👤</span>
+          </div>
+          <h4 style="margin: 0;"><a href="/players/<%= player._id %>"><%= player.name %></a></h4>
+        </div>
+        <p><strong>🌍 Country:</strong> <%= player.country %></p>
+        <p><strong>🏏 Team:</strong> <%= player.team ? player.team.name : 'N/A' %></p>
+        <p><strong>🎯 Role:</strong> <span class="info-badge"><%= player.role %></span></p>
+        <a href="/players/<%= player._id %>" class="btn" style="width: 100%; text-align: center;">View Full Profile →</a>
+      </li>
+    <% }) %>
+  </ul>
+<% } else if (!errors.length && query && results && results.length === 0) { %>
+  <div class="card" style="text-align: center; max-width: 600px; margin: 2rem auto;">
+    <h3>😕 No Players Found</h3>
+    <p>No players found matching "<strong><%= query %></strong>". Try a different search term.</p>
+  </div>
+<% } %>
+
+<%- include('partials/footer') %>

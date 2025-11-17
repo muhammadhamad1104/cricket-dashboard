@@ -1,0 +1,39 @@
+<%- include('partials/header', { title: title }) %>
+
+<h2>🏆 Recent & Upcoming Series</h2>
+
+<% if (seriesList && seriesList.length) { %>
+  <div class="table-container">
+    <table class="table">
+      <thead>
+        <tr>
+          <th>🏏 Series Name</th>
+          <th>📅 Date</th>
+          <th>ODI</th>
+          <th>T20</th>
+          <th>Test</th>
+          <th>Matches</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% seriesList.forEach(function(series) { %>
+          <tr>
+            <td style="font-weight: 600; color: #1e3c72;"><%= series.name %></td>
+            <td><%= series.startDate ? new Date(series.startDate).toDateString() : (series.dateStart ? new Date(series.dateStart).toDateString() : '-') %></td>
+            <td style="text-align: center;"><span class="info-badge"><%= series.odi || 0 %></span></td>
+            <td style="text-align: center;"><span class="info-badge"><%= series.t20 || 0 %></span></td>
+            <td style="text-align: center;"><span class="info-badge"><%= series.test || 0 %></span></td>
+            <td style="text-align: center;"><%= series.matches || '-' %></td>
+          </tr>
+        <% }) %>
+      </tbody>
+    </table>
+  </div>
+<% } else { %>
+  <div class="card" style="text-align: center; max-width: 600px; margin: 2rem auto;">
+    <h3>⏳ Loading Series Information...</h3>
+    <p>No series data found. The cricket API may be temporarily unavailable or data is being synchronized.</p>
+  </div>
+<% } %>
+
+<%- include('partials/footer') %>
